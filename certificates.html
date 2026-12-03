@@ -1,112 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certificates | Lokesh</title>
+    <meta name="description" content="View Lokesh's verified certifications from Cisco Networking Academy, Salesforce, Simplilearn, AWS Cloud Quest, HackerRank, and NPTEL.">
+    <meta name="theme-color" content="#07070b">
+
+    <meta property="og:title" content="Certificates | Lokesh">
+    <meta property="og:description" content="Verified technical certifications and achievements by Lokesh.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307070b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23c77dff'%3EL%3C/text%3E%3C/svg%3E">
+
+    <script>
+        (function(){var t=localStorage.getItem('lokesh-portfolio-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}})();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style/style.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-    <style>
-        .certificates {
-            padding: 60px 20px;
-            max-width: 1100px;
-            margin: auto;
-            text-align: center;
-        }
-        .certificates h1 {
-            color: #9d4edd;
-            margin-bottom: 30px;
-        }
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .cert-card {
-            background: #1a1a1a;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px rgba(157, 78, 221, 0.3);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .cert-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 25px rgba(157, 78, 221, 0.5);
-        }
-        .cert-card img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        .cert-card p {
-            font-size: 1rem;
-            color: white;
-        }
-    </style>
+    <link rel="stylesheet" href="style/animations.css">
 </head>
-<body>
+<body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="preloader" data-preloader aria-hidden="true">
+        <div class="preloader-wordmark">
+            <span class="preloader-char">L</span>
+            <span class="preloader-char">O</span>
+            <span class="preloader-char">K</span>
+            <span class="preloader-char">E</span>
+            <span class="preloader-char">S</span>
+            <span class="preloader-char">H</span>
+        </div>
+        <div class="preloader-bar-wrap"><div class="preloader-bar-fill"></div></div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--one"></div>
+        <div class="ambient-orb ambient-orb--two"></div>
+        <div class="ambient-orb ambient-orb--three"></div>
+    </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
     <!-- Navbar -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">Lokesh</div>
-            <ul>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="index.html" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Lokesh</span>
+            </a>
+            <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="certificates.html" class="active">Certificates</a></li>
+                <li><a href="certificates.html" class="active" aria-current="page">Certificates</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <button type="button" class="menu-toggle" data-menu-open aria-expanded="false" aria-controls="fullscreen-menu" aria-label="Open full-screen menu">
+                    <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+                    <span>Menu</span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <!-- Certificates Section -->
-    <section class="certificates" data-aos="fade-up">
-        <h1>My Certificates</h1>
-        <div class="cert-grid">
-            <div class="cert-card" data-aos="zoom-in">
-                <img src="images/cisco-pythonessentials1.jpg" alt="Certificate 1">
-                <p>Python Essentials 1 – Cisco Networking Academy</p>
+    <div id="fullscreen-menu" class="fullscreen-menu" data-fullscreen-menu aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
+        <div class="fullscreen-menu-top">
+            <span class="logo"><span class="logo-dot" aria-hidden="true"></span>Lokesh</span>
+            <button type="button" class="menu-close" data-menu-close aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="fullscreen-nav-list">
+            <li class="fullscreen-nav-item"><a href="index.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">01</span><span>Home</span></a></li>
+            <li class="fullscreen-nav-item"><a href="about.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">02</span><span>About</span></a></li>
+            <li class="fullscreen-nav-item"><a href="projects.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">03</span><span>Projects</span></a></li>
+            <li class="fullscreen-nav-item"><a href="certificates.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">04</span><span>Certificates</span></a></li>
+            <li class="fullscreen-nav-item"><a href="contact.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">05</span><span>Contact</span></a></li>
+        </ul>
+        <div class="fullscreen-menu-footer">
+            <span>lokeshdudala996@gmail.com</span>
+            <span class="live-clock" data-live-clock>--:-- IST</span>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <!-- Certificates Section -->
+        <section class="certificates section-pad">
+            <div class="container">
+                <span class="section-kicker reveal-blur">01 / Credentials</span>
+                <h1 class="section-title reveal-blur">My <span>Certificates</span></h1>
+
+                <div class="cert-grid" style="margin-top: 2.25rem;">
+                    <article class="cert-card reveal-blur" data-cert-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="cert-thumb">
+                            <picture>
+                                <source srcset="images/webp/cisco-pythonessentials1.webp" type="image/webp">
+                                <img src="images/cisco-pythonessentials1.jpg" alt="Python Essentials 1 – Cisco Networking Academy" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <p>Python Essentials 1 – Cisco Networking Academy</p>
+                    </article>
+
+                    <article class="cert-card reveal-blur" data-cert-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="cert-thumb">
+                            <picture>
+                                <source srcset="images/webp/cisco-pythonessentials2.webp" type="image/webp">
+                                <img src="images/cisco-pythonessentials2.jpg" alt="Python Essentials 2 – Cisco Networking Academy" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <p>Python Essentials 2 – Cisco Networking Academy</p>
+                    </article>
+
+                    <article class="cert-card reveal-blur" data-cert-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="cert-thumb">
+                            <picture>
+                                <source srcset="images/webp/salesforce.webp" type="image/webp">
+                                <img src="images/salesforce.jpg" alt="Salesforce Developer with Agent Champion" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <p>Salesforce Developer with Agent Champion</p>
+                    </article>
+
+                    <article class="cert-card reveal-blur" data-cert-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="cert-thumb">
+                            <picture>
+                                <source srcset="images/webp/simplelearn-full-stack.webp" type="image/webp">
+                                <img src="images/simplelearn-full stack.jpg" alt="Full Stack Development – Simplilearn" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <p>Full Stack Development – Simplilearn</p>
+                    </article>
+
+                    <article class="cert-card reveal-blur" data-cert-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="cert-thumb">
+                            <picture>
+                                <source srcset="images/webp/cisco-advance-c.webp" type="image/webp">
+                                <img src="images/cisco-advance c.jpg" alt="Advanced C – Cisco Networking Academy" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <p>Advanced C – Cisco Networking Academy</p>
+                    </article>
+
+                    <article class="cert-card reveal-blur" data-cert-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="cert-thumb">
+                            <picture>
+                                <source srcset="images/webp/aws-generative-ai.webp" type="image/webp">
+                                <img src="images/aws-generative ai.jpg" alt="AWS Cloud Quest – Cloud Practitioner" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <p>AWS Cloud Quest – Cloud Practitioner</p>
+                    </article>
+
+                    <article class="cert-card reveal-blur" data-cert-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="cert-thumb">
+                            <picture>
+                                <source srcset="images/webp/hackerrank-python.webp" type="image/webp">
+                                <img src="images/hackerrank-python.jpg" alt="hackerrank – python" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <p>hackerrank – python</p>
+                    </article>
+
+                    <article class="cert-card reveal-blur" data-cert-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="cert-thumb">
+                            <picture>
+                                <source srcset="images/webp/nptel-english.webp" type="image/webp">
+                                <img src="images/nptel-english.jpg" alt="Nptel – English" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <p>Nptel – English</p>
+                    </article>
+                </div>
             </div>
-            <div class="cert-card" data-aos="zoom-in" data-aos-delay="100">
-                <img src="images/cisco-pythonessentials2.jpg" alt="Certificate 2">
-                <p>Python Essentials 2 – Cisco Networking Academy</p>
+        </section>
+    </main>
+
+    <!-- Certificate Lightbox Modal -->
+    <div class="detail-modal" data-detail-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Certificate Preview">
+        <div class="detail-dialog">
+            <button type="button" class="detail-close" data-detail-close aria-label="Close certificate preview">&times;</button>
+            <div data-detail-body></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-big-text">LOKESH</div>
+                <button type="button" class="back-to-top" data-back-to-top data-magnetic aria-label="Back to top">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                </button>
             </div>
-            <div class="cert-card" data-aos="zoom-in" data-aos-delay="200">
-                <img src="images/salesforce.jpg" alt="Certificate 3">
-                <p>Salesforce Developer with Agent Champion</p>
-            </div>
-            <div class="cert-card" data-aos="zoom-in" data-aos-delay="300">
-                <img src="images/simplelearn-full stack.jpg" alt="Certificate 4">
-                <p>Full Stack Development – Simplilearn</p>
-            </div>
-            <div class="cert-card" data-aos="zoom-in" data-aos-delay="400">
-                <img src="images/cisco-advance c.jpg" alt="Certificate 5">
-                <p>Advanced C – Cisco Networking Academy</p>
-            </div>
-            <div class="cert-card" data-aos="zoom-in" data-aos-delay="500">
-                <img src="images/aws-generative ai.jpg" alt="Certificate 6">
-                <p>AWS Cloud Quest – Cloud Practitioner</p>
-            </div>
-                  <div class="cert-card" data-aos="zoom-in" data-aos-delay="600">
-                <img src="images/hackerrank-python.jpg" alt="Certificate 6">
-                <p>hackerrank – python</p>
-                  </div>
-                  <div class="cert-card" data-aos="zoom-in" data-aos-delay="700">
-                <img src="images/nptel-english.jpg" alt="Certificate 6">
-                <p>Nptel – English</p>
+            <div class="footer-bottom">
+                <p>© 2025 Lokesh. All Rights Reserved.</p>
+                <div class="live-clock">
+                    <span>Local Time:</span>
+                    <span data-live-clock>--:-- IST</span>
+                </div>
             </div>
         </div>
-    </section>
-
-    <footer>
-        <p>© 2025 Lokesh. All Rights Reserved.</p>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 1000, once: true });
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/theme-cursor.js" defer></script>
+    <script src="js/motion.js" defer></script>
+    <script src="js/interactions.js" defer></script>
 </body>
 </html>

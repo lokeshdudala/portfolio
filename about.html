@@ -1,154 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Me | Lokesh</title>
+    <meta name="description" content="Learn about Lokesh — Computer Science student, aspiring Full Stack Developer, technical skills, education, certifications, and interests.">
+    <meta name="theme-color" content="#07070b">
+
+    <meta property="og:title" content="About Me | Lokesh">
+    <meta property="og:description" content="Computer Science student and aspiring Full Stack Developer. Explore technical skills, education, and achievements.">
+    <meta property="og:type" content="profile">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307070b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23c77dff'%3EL%3C/text%3E%3C/svg%3E">
+
+    <script>
+        (function(){var t=localStorage.getItem('lokesh-portfolio-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}})();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style/style.css">
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-    <style>
-        .about-section {
-            padding: 50px 20px;
-            max-width: 1100px;
-            margin: auto;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            align-items: center;
-        }
-        .about-img {
-            flex: 1 1 300px;
-            text-align: center;
-        }
-        .about-img img {
-            width: 280px;
-            height: 280px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid #9d4edd;
-            box-shadow: 0 0 20px rgba(157, 78, 221, 0.7);
-            transition: transform 0.3s;
-        }
-        .about-img img:hover {
-            transform: scale(1.05);
-        }
-        .about-content {
-            flex: 2 1 500px;
-        }
-        .about-content h1 {
-            color: #9d4edd;
-            margin-bottom: 15px;
-        }
-        .about-content p {
-            margin-bottom: 20px;
-        }
-        .skills, .education, .certifications, .hobbies {
-            margin-bottom: 25px;
-        }
-        h2 {
-            color: #9d4edd;
-            margin-bottom: 10px;
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-        ul li {
-            background: #1a1a1a;
-            padding: 8px 12px;
-            margin-bottom: 8px;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-        ul li:hover {
-            background: #9d4edd;
-        }
-    </style>
+    <link rel="stylesheet" href="style/animations.css">
 </head>
-<body>
+<body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="preloader" data-preloader aria-hidden="true">
+        <div class="preloader-wordmark">
+            <span class="preloader-char">L</span>
+            <span class="preloader-char">O</span>
+            <span class="preloader-char">K</span>
+            <span class="preloader-char">E</span>
+            <span class="preloader-char">S</span>
+            <span class="preloader-char">H</span>
+        </div>
+        <div class="preloader-bar-wrap"><div class="preloader-bar-fill"></div></div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--one"></div>
+        <div class="ambient-orb ambient-orb--two"></div>
+        <div class="ambient-orb ambient-orb--three"></div>
+    </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
     <!-- Navbar -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">Lokesh</div>
-            <ul>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="index.html" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Lokesh</span>
+            </a>
+            <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="about.html" class="active" aria-current="page">About</a></li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="certificates.html" class="active">Certificates</a></li>
+                <li><a href="certificates.html">Certificates</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <button type="button" class="menu-toggle" data-menu-open aria-expanded="false" aria-controls="fullscreen-menu" aria-label="Open full-screen menu">
+                    <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+                    <span>Menu</span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <!-- About Content -->
-    <section class="about-section" data-aos="fade-up">
-        <div class="about-img">
-            <img src="images/Profile.png" alt="Lokesh Profile">
+    <div id="fullscreen-menu" class="fullscreen-menu" data-fullscreen-menu aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
+        <div class="fullscreen-menu-top">
+            <span class="logo"><span class="logo-dot" aria-hidden="true"></span>Lokesh</span>
+            <button type="button" class="menu-close" data-menu-close aria-label="Close menu">&times;</button>
         </div>
-        <div class="about-content">
-            <h1>About Me</h1>
-            <p>Hello, I’m Lokesh — a Computer Science student and aspiring Full Stack Developer. I’m passionate about building modern web applications and solving real-world problems through technology.</p>
-            
-            <div class="skills">
-                <h2>Technical Skills</h2>
-                <ul>
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>JavaScript</li>
-                    <li>Java</li>
-                    <li>Python</li>
-                    <li>C</li>
-                    <li>MySQL</li>
-                </ul>
-            </div>
+        <ul class="fullscreen-nav-list">
+            <li class="fullscreen-nav-item"><a href="index.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">01</span><span>Home</span></a></li>
+            <li class="fullscreen-nav-item"><a href="about.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">02</span><span>About</span></a></li>
+            <li class="fullscreen-nav-item"><a href="projects.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">03</span><span>Projects</span></a></li>
+            <li class="fullscreen-nav-item"><a href="certificates.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">04</span><span>Certificates</span></a></li>
+            <li class="fullscreen-nav-item"><a href="contact.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">05</span><span>Contact</span></a></li>
+        </ul>
+        <div class="fullscreen-menu-footer">
+            <span>lokeshdudala996@gmail.com</span>
+            <span class="live-clock" data-live-clock>--:-- IST</span>
+        </div>
+    </div>
 
-            <div class="skills">
-                <h2>Soft Skills</h2>
-                <ul>
-                    <li>Problem Solving</li>
-                    <li>Communication</li>
-                </ul>
-            </div>
+    <main id="main-content">
+        <!-- About Intro -->
+        <section class="section-pad">
+            <div class="container">
+                <span class="section-kicker reveal-blur">01 / Profile</span>
+                <h1 class="section-title reveal-blur">About <span>Me</span></h1>
 
-            <div class="education">
-                <h2>Education</h2>
-                <ul>
-                    <li><strong>B.Tech in Computer Science and Engineering</strong> – Lakireddy Bali Reddy College of Engineering (2023–2027) | Current CGPA: 8.85</li>
-                    <li><strong>Intermediate (MPC)</strong> – Uma Maheswara Junior College, Ongole (2021–2023) | Score: 973/1000</li>
-                    <li><strong>SSC</strong> – B.V. Subbaiah High School, Pernamitta (2021) | Score: 600/600</li>
-                </ul>
-            </div>
+                <div class="about-layout" style="margin-top: 2.5rem;">
+                    <div class="about-photo-wrap reveal-mask">
+                        <picture>
+                            <source srcset="images/webp/profile.webp" type="image/webp">
+                            <img src="images/Profile.png" alt="Lokesh Profile" loading="eager" decoding="async" data-parallax-img>
+                        </picture>
+                    </div>
+                    <div>
+                        <p class="about-bio-highlight" data-word-highlight>
+                            Hello, I’m Lokesh — a Computer Science student and aspiring Full Stack Developer. I’m passionate about building modern web applications and solving real-world problems through technology.
+                        </p>
 
-            <div class="certifications">
-                <h2>Achievements & Certifications</h2>
-                <ul>
-                    <li>Python Essentials 1 & 2 – Infosys Springboard</li>
-                    <li>Salesforce Developer – with Agent Champion Badge</li>
-                    <li>Full Stack Development – Simplilearn</li>
-                    <li>Advanced C Programming – Cisco Networking Academy</li>
-                    <li>Cloud Practitioner – AWS Cloud Quest</li>
-                </ul>
+                        <div class="stats-grid reveal-blur">
+                            <div class="stat-card">
+                                <div class="stat-value" data-counter="3" data-suffix="+">3+</div>
+                                <div class="stat-label">Projects Built</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" data-counter="8">8</div>
+                                <div class="stat-label">Certifications</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" data-counter="8.85" data-decimals="2">8.85</div>
+                                <div class="stat-label">Current CGPA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="hobbies">
-                <h2>Hobbies & Interests</h2>
-                <ul>
-                    <li>Watching movies</li>
-                    <li>Reading books</li>
-                    <li>Playing cricket</li>
-                </ul>
+        <!-- Infinite Tech Marquee -->
+        <section class="marquee-section" aria-label="Technical skills marquee">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span class="tech-pill">HTML</span>
+                    <span class="tech-pill">CSS</span>
+                    <span class="tech-pill">JavaScript</span>
+                    <span class="tech-pill">Java</span>
+                    <span class="tech-pill">Python</span>
+                    <span class="tech-pill">C</span>
+                    <span class="tech-pill">MySQL</span>
+                </div>
+                <div class="marquee-group" aria-hidden="true">
+                    <span class="tech-pill">HTML</span>
+                    <span class="tech-pill">CSS</span>
+                    <span class="tech-pill">JavaScript</span>
+                    <span class="tech-pill">Java</span>
+                    <span class="tech-pill">Python</span>
+                    <span class="tech-pill">C</span>
+                    <span class="tech-pill">MySQL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Interests Interactive Grid -->
+        <section class="section-pad">
+            <div class="container">
+                <span class="section-kicker reveal-blur">02 / Capabilities</span>
+                <h2 class="section-title reveal-blur">Skills &amp; <span>Interests</span></h2>
+
+                <div class="bento-grid" style="margin-top: 2rem;">
+                    <div class="glow-card skills reveal-blur">
+                        <h2>Technical Skills</h2>
+                        <ul class="chip-list">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>Java</li>
+                            <li>Python</li>
+                            <li>C</li>
+                            <li>MySQL</li>
+                        </ul>
+                    </div>
+
+                    <div class="glow-card skills reveal-blur">
+                        <h2>Soft Skills</h2>
+                        <ul class="chip-list">
+                            <li>Problem Solving</li>
+                            <li>Communication</li>
+                        </ul>
+                    </div>
+
+                    <div class="glow-card hobbies reveal-blur">
+                        <h2>Hobbies &amp; Interests</h2>
+                        <ul class="chip-list">
+                            <li>Watching movies</li>
+                            <li>Reading books</li>
+                            <li>Playing cricket</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Certifications Timeline -->
+        <section id="achievements" class="section-pad">
+            <div class="container">
+                <span class="section-kicker reveal-blur">03 / Academic Track</span>
+                <h2 class="section-title reveal-blur">Education</h2>
+                <div class="timeline education">
+                    <div class="timeline-track" aria-hidden="true"><div class="timeline-fill"></div></div>
+                    <div class="timeline-item reveal-blur">
+                        <strong>B.Tech in Computer Science and Engineering</strong> – Lakireddy Bali Reddy College of Engineering (2023–2027) | Current CGPA: 8.85
+                    </div>
+                    <div class="timeline-item reveal-blur">
+                        <strong>Intermediate (MPC)</strong> – Uma Maheswara Junior College, Ongole (2021–2023) | Score: 973/1000
+                    </div>
+                    <div class="timeline-item reveal-blur">
+                        <strong>SSC</strong> – B.V. Subbaiah High School, Pernamitta (2021) | Score: 600/600
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--space-lg);">
+                    <span class="section-kicker reveal-blur">04 / Recognition</span>
+                    <h2 class="section-title reveal-blur">Achievements &amp; <span>Certifications</span></h2>
+                    <div class="timeline certifications">
+                        <div class="timeline-track" aria-hidden="true"><div class="timeline-fill"></div></div>
+                        <div class="timeline-item reveal-blur">Python Essentials 1 &amp; 2 – Infosys Springboard</div>
+                        <div class="timeline-item reveal-blur">Salesforce Developer – with Agent Champion Badge</div>
+                        <div class="timeline-item reveal-blur">Full Stack Development – Simplilearn</div>
+                        <div class="timeline-item reveal-blur">Advanced C Programming – Cisco Networking Academy</div>
+                        <div class="timeline-item reveal-blur">Cloud Practitioner – AWS Cloud Quest</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-big-text">LOKESH</div>
+                <button type="button" class="back-to-top" data-back-to-top data-magnetic aria-label="Back to top">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                </button>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Lokesh. All Rights Reserved.</p>
+                <div class="live-clock">
+                    <span>Local Time:</span>
+                    <span data-live-clock>--:-- IST</span>
+                </div>
             </div>
         </div>
-    </section>
-
-    <footer>
-        <p>© 2025 Lokesh. All Rights Reserved.</p>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 1000, once: true });
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/theme-cursor.js" defer></script>
+    <script src="js/motion.js" defer></script>
+    <script src="js/interactions.js" defer></script>
 </body>
 </html>

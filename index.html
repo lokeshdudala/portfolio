@@ -1,62 +1,451 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lokesh | Portfolio</title>
+    <meta name="description" content="Lokesh — Full Stack Developer and Computer Science student building modern web applications, interactive interfaces, and scalable full-stack platforms.">
+    <meta name="theme-color" content="#07070b">
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:title" content="Lokesh | Portfolio">
+    <meta property="og:description" content="Full Stack Developer | Tech Enthusiast | Building the Future. Explore Lokesh's projects, skills, certifications, and resume.">
+    <meta property="og:type" content="website">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307070b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23c77dff'%3EL%3C/text%3E%3C/svg%3E">
+
+    <!-- Prevent Theme Flash Before First Paint -->
+    <script>
+        (function(){var t=localStorage.getItem('lokesh-portfolio-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}})();
+    </script>
+
+    <!-- Expressive Display & Body Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style/style.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/animations.css">
 </head>
-<body>
+<body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Preloader Curtain Reveal -->
+    <div class="preloader" data-preloader aria-hidden="true">
+        <div class="preloader-wordmark">
+            <span class="preloader-char">L</span>
+            <span class="preloader-char">O</span>
+            <span class="preloader-char">K</span>
+            <span class="preloader-char">E</span>
+            <span class="preloader-char">S</span>
+            <span class="preloader-char">H</span>
+        </div>
+        <div class="preloader-bar-wrap">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress & Atmospheric Layers -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--one"></div>
+        <div class="ambient-orb ambient-orb--two"></div>
+        <div class="ambient-orb ambient-orb--three"></div>
+    </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
     <!-- Navigation -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">Lokesh</div>
-            <ul>
-                <li><a href="#">Home</a></li>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="index.html" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Lokesh</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="#">Achievements</a></li>
-                 <li><a href="certificates.html" class="active">Certificates</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="certificates.html">Certificates</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <button type="button" class="menu-toggle" data-menu-open aria-expanded="false" aria-controls="fullscreen-menu" aria-label="Open full-screen menu">
+                    <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+                    <span>Menu</span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" data-aos="fade-up">
-        <h1>Hello, I'm <span>Lokesh</span></h1>
-        <p>Full Stack Developer | Tech Enthusiast | Building the Future</p>
-        <div class="hero-buttons">
-    <a href="Files/Lokesh_Resume.pdf" target="_blank" class="btn">
-        View Resume
-    </a>
-    <a href="Files/Lokesh_Resume.pdf" download class="btn btn-outline">
-        Download Resume
-    </a>
-</div>
+    <!-- Full-Screen Animated Menu Overlay -->
+    <div id="fullscreen-menu" class="fullscreen-menu" data-fullscreen-menu aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
+        <div class="fullscreen-menu-top">
+            <span class="logo"><span class="logo-dot" aria-hidden="true"></span>Lokesh</span>
+            <button type="button" class="menu-close" data-menu-close aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="fullscreen-nav-list">
+            <li class="fullscreen-nav-item"><a href="index.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">01</span><span>Home</span></a></li>
+            <li class="fullscreen-nav-item"><a href="about.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">02</span><span>About</span></a></li>
+            <li class="fullscreen-nav-item"><a href="projects.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">03</span><span>Projects</span></a></li>
+            <li class="fullscreen-nav-item"><a href="certificates.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">04</span><span>Certificates</span></a></li>
+            <li class="fullscreen-nav-item"><a href="contact.html" class="fullscreen-nav-link"><span class="fullscreen-nav-index">05</span><span>Contact</span></a></li>
+        </ul>
+        <div class="fullscreen-menu-footer">
+            <span>lokeshdudala996@gmail.com</span>
+            <span class="live-clock" data-live-clock>--:-- IST</span>
+        </div>
+    </div>
 
-    </section>
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <div class="hero-status">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Andhra Pradesh, India · Available for Opportunities</span>
+                        </div>
 
-  
+                        <h1 class="hero-title">
+                            <span class="hero-title-greeting">Hello, I'm</span>
+                            <span class="hero-name" data-hero-name>Lokesh</span>
+                        </h1>
 
-    <!-- Contact -->
-    <section class="contact" data-aos="fade-up">
-        <h2>Contact Me</h2>
-        <form>
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
-            <textarea placeholder="Your Message"></textarea>
-            <button type="submit" class="btn">Send Message</button>
-        </form>
-    </section>
+                        <div class="hero-role-wrap">
+                            <span class="hero-role-badge" data-rotating-role>Full Stack Developer</span>
+                        </div>
 
-    <footer>
-        <p>© 2025 Lokesh. All Rights Reserved.</p>
+                        <p class="hero-subtitle">Full Stack Developer | Tech Enthusiast | Building the Future</p>
+
+                        <div class="hero-buttons">
+                            <a href="Files/Lokesh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn" data-magnetic>
+                                View Resume
+                            </a>
+                            <a href="Files/Lokesh_Resume.pdf" download class="btn btn-outline" data-magnetic>
+                                Download Resume
+                            </a>
+                            <a href="#contact" class="btn btn-ghost" data-magnetic>
+                                Contact Me
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual" aria-hidden="true">
+                        <div class="hero-3d-stage">
+                            <div class="hero-ring hero-ring--outer"></div>
+                            <div class="hero-ring hero-ring--mid"></div>
+                            <div class="hero-ring hero-ring--inner"></div>
+                            <div class="hero-core-card">
+                                <span class="hero-core-monogram">LD</span>
+                                <span class="hero-core-caption">Full Stack</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#skills-marquee" class="scroll-indicator" aria-label="Scroll to explore">
+                <span>Scroll</span>
+                <span class="scroll-indicator-line" aria-hidden="true"></span>
+            </a>
+        </section>
+
+        <!-- Infinite Tech Stack Marquee -->
+        <section id="skills-marquee" class="marquee-section" aria-label="Technical skills marquee">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>HTML</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>CSS</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>JavaScript</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>Java</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Python</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>C</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>MySQL</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11z"/></svg>Node.js</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Express.js</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 7 6 11 6 14a6 6 0 0 0 12 0c0-3-2-7-6-12z"/></svg>MongoDB</span>
+                </div>
+                <div class="marquee-group" aria-hidden="true">
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>HTML</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>CSS</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>JavaScript</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>Java</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Python</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>C</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>MySQL</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11z"/></svg>Node.js</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Express.js</span>
+                    <span class="tech-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 7 6 11 6 14a6 6 0 0 0 12 0c0-3-2-7-6-12z"/></svg>MongoDB</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Spotlight -->
+        <section class="section-pad">
+            <div class="container">
+                <div class="about-layout">
+                    <div class="about-photo-wrap reveal-mask">
+                        <picture>
+                            <source srcset="images/webp/profile.webp" type="image/webp">
+                            <img src="images/Profile.png" alt="Lokesh Profile" loading="lazy" decoding="async" data-parallax-img>
+                        </picture>
+                    </div>
+                    <div>
+                        <span class="section-kicker reveal-blur">01 / About Me</span>
+                        <p class="about-bio-highlight" data-word-highlight>
+                            Hello, I’m Lokesh — a Computer Science student and aspiring Full Stack Developer. I’m passionate about building modern web applications and solving real-world problems through technology.
+                        </p>
+
+                        <div class="stats-grid reveal-blur">
+                            <div class="stat-card">
+                                <div class="stat-value" data-counter="3" data-suffix="+">3+</div>
+                                <div class="stat-label">Full-Stack Projects</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" data-counter="8">8</div>
+                                <div class="stat-label">Verified Certificates</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" data-counter="8.85" data-decimals="2">8.85</div>
+                                <div class="stat-label">B.Tech Current CGPA</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem;" class="reveal-blur">
+                            <a href="about.html" class="btn btn-outline" data-magnetic>Explore Full Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Showcase -->
+        <section class="section-pad">
+            <div class="container">
+                <span class="section-kicker reveal-blur">02 / Selected Work</span>
+                <h2 class="section-title reveal-blur">My <span>Projects</span></h2>
+
+                <div class="project-grid-home">
+                    <!-- ShopEasy E-Commerce Store -->
+                    <article class="project-card reveal-blur" data-project-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="project-visual">
+                            <div class="project-visual-inner">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <span class="mockup-badge">E-Commerce</span>
+                                </div>
+                                <div class="mockup-wireframe">
+                                    <div class="mockup-bar short"></div>
+                                    <div class="mockup-bar"></div>
+                                    <div class="mockup-bar" style="width:78%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div>
+                                <span class="project-index">PROJECT 01</span>
+                                <h3>🛍 ShopEasy E-Commerce Store</h3>
+                                <p class="project-desc">Developed a full-stack e-commerce platform that enables users to register, login, browse products, search items, view product details, manage shopping carts, maintain wishlists, place orders, and track order history. Implemented responsive design and secure backend integration with MongoDB database.</p>
+                            </div>
+                            <div>
+                                <p class="tech-stack"><strong>Tech Stack:</strong> HTML, CSS, JavaScript, Node.js, Express.js, MongoDB</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/lokeshdudala/CodeAlpha_EcommerceStore" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                    <a href="https://lokeshdudala.github.io/CodeAlpha_EcommerceStore/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SocialHub Social Media Platform -->
+                    <article class="project-card reveal-blur" data-project-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="project-visual">
+                            <div class="project-visual-inner">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <span class="mockup-badge">Social Platform</span>
+                                </div>
+                                <div class="mockup-wireframe">
+                                    <div class="mockup-bar short"></div>
+                                    <div class="mockup-bar"></div>
+                                    <div class="mockup-bar" style="width:72%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div>
+                                <span class="project-index">PROJECT 02</span>
+                                <h3>🌐 SocialHub Social Media Platform</h3>
+                                <p class="project-desc">Built a social networking application where users can create posts, interact through likes and comments, and manage profiles. Features include user authentication, post management, comment system, responsive UI, and MongoDB integration for real-time data storage.</p>
+                            </div>
+                            <div>
+                                <p class="tech-stack"><strong>Tech Stack:</strong> HTML, CSS, JavaScript, Node.js, Express.js, MongoDB</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/lokeshdudala/CodeAlpha_SocialMediaApp" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                    <a href="https://lokeshdudala.github.io/CodeAlpha_SocialMediaApp/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Placement Pro Dashboard -->
+                    <article class="project-card reveal-blur" data-project-card data-tilt data-cursor="view" tabindex="0">
+                        <div class="project-visual">
+                            <div class="project-visual-inner">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <span class="mockup-badge">Dashboard</span>
+                                </div>
+                                <div class="mockup-wireframe">
+                                    <div class="mockup-bar short"></div>
+                                    <div class="mockup-bar"></div>
+                                    <div class="mockup-bar" style="width:85%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div>
+                                <span class="project-index">PROJECT 03</span>
+                                <h3>🎯 Placement Pro Dashboard</h3>
+                                <p class="project-desc">Developed a Placement Preparation Dashboard designed to help students organize and track their placement journey. The platform provides structured learning resources, aptitude preparation, coding practice guidance, interview preparation materials, and career-focused content through a clean and responsive interface.</p>
+                            </div>
+                            <div>
+                                <p class="tech-stack"><strong>Tech Stack:</strong> HTML, CSS, JavaScript</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/lokeshdudala/placement-pro" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                    <a href="https://lokeshdudala.github.io/placement-pro/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div style="margin-top: 2.25rem;" class="reveal-blur">
+                    <a href="projects.html" class="btn btn-outline" data-magnetic>View All Projects</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Achievements Timeline -->
+        <section id="achievements" class="section-pad">
+            <div class="container">
+                <span class="section-kicker reveal-blur">03 / Journey &amp; Credentials</span>
+                <h2 class="section-title reveal-blur">Education &amp; <span>Achievements</span></h2>
+
+                <div class="timeline">
+                    <div class="timeline-track" aria-hidden="true"><div class="timeline-fill"></div></div>
+                    <div class="timeline-item reveal-blur">
+                        <strong>B.Tech in Computer Science and Engineering</strong> – Lakireddy Bali Reddy College of Engineering (2023–2027) | Current CGPA: 8.85
+                    </div>
+                    <div class="timeline-item reveal-blur">
+                        <strong>Intermediate (MPC)</strong> – Uma Maheswara Junior College, Ongole (2021–2023) | Score: 973/1000
+                    </div>
+                    <div class="timeline-item reveal-blur">
+                        <strong>SSC</strong> – B.V. Subbaiah High School, Pernamitta (2021) | Score: 600/600
+                    </div>
+                    <div class="timeline-item reveal-blur">
+                        Python Essentials 1 &amp; 2 – Infosys Springboard · Salesforce Developer – with Agent Champion Badge · Full Stack Development – Simplilearn · Advanced C Programming – Cisco Networking Academy · Cloud Practitioner – AWS Cloud Quest
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-pad">
+            <div class="container">
+                <div class="contact-shell">
+                    <div class="reveal-blur">
+                        <span class="section-kicker">04 / Get In Touch</span>
+                        <h2 class="section-title">Contact <span>Me</span></h2>
+                        <p class="section-lead">If you have a project in mind or want to collaborate, feel free to get in touch.</p>
+                        <div class="contact-info">
+                            <a href="mailto:lokeshdudala996@gmail.com">lokeshdudala996@gmail.com</a>
+                            <a href="tel:+919392827920">+91 9392827920</a>
+                            <span>Andhra Pradesh, India</span>
+                        </div>
+                        <div class="social-icons">
+                            <a href="https://github.com/lokeshdudala" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-magnetic>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/lokesh-dudala-b850182b7" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-magnetic>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-card reveal-blur">
+                        <form class="contact-form" data-contact-form>
+                            <div class="floating-field">
+                                <input id="home-name" type="text" placeholder=" " required>
+                                <label for="home-name">Your Name</label>
+                            </div>
+                            <div class="floating-field">
+                                <input id="home-email" type="email" placeholder=" " required>
+                                <label for="home-email">Your Email</label>
+                            </div>
+                            <div class="floating-field">
+                                <textarea id="home-message" placeholder=" " required></textarea>
+                                <label for="home-message">Your Message</label>
+                            </div>
+                            <button type="submit" class="btn" data-magnetic>Send Message</button>
+                        </form>
+                        <div class="form-success" data-form-success role="status" aria-live="polite">
+                            <svg viewBox="0 0 52 52" fill="none">
+                                <circle class="checkmark-circle" cx="26" cy="26" r="24" stroke="currentColor" stroke-width="2.5"/>
+                                <path class="checkmark-check" d="M15 27l7 7 15-15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <h3 style="margin-bottom: 0.5rem;">Message Ready!</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">Thank you for reaching out. You can also email me directly at lokeshdudala996@gmail.com.</p>
+                            <button type="button" class="btn btn-outline" data-form-reset>Send Another</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared-Element Project Detail Modal -->
+    <div class="detail-modal" data-detail-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project Details">
+        <div class="detail-dialog">
+            <button type="button" class="detail-close" data-detail-close aria-label="Close detail dialog">&times;</button>
+            <div data-detail-body></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-big-text">LOKESH</div>
+                <button type="button" class="back-to-top" data-back-to-top data-magnetic aria-label="Back to top">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                </button>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Lokesh. All Rights Reserved.</p>
+                <div class="live-clock">
+                    <span>Local Time:</span>
+                    <span data-live-clock>--:-- IST</span>
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="js/script.js"></script>
+    <!-- Lenis + GSAP + ScrollTrigger + Modular Portfolio Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/theme-cursor.js" defer></script>
+    <script src="js/motion.js" defer></script>
+    <script src="js/interactions.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,372 @@
+/* ==========================================================================
+   ANIMATIONS, PRELOADER, CURSOR & VIEW TRANSITIONS
+   All motion adheres strictly to GPU-composited transform/opacity/clip-path
+   and editorial cubic-bezier(0.22, 1, 0.36, 1) easing.
+   ========================================================================== */
+
+/* --- View Transitions API (Cross-Document Clip-Path Wipe) --- */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: vt-clip-out calc(0.55s * var(--cfg-motion-scale)) var(--cfg-ease-editorial) both;
+}
+
+::view-transition-new(root) {
+    animation: vt-clip-in calc(0.65s * var(--cfg-motion-scale)) var(--cfg-ease-editorial) both;
+}
+
+@keyframes vt-clip-out {
+    from {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+    to {
+        opacity: 0.4;
+        clip-path: inset(0 0 100% 0);
+    }
+}
+
+@keyframes vt-clip-in {
+    from {
+        opacity: 0.4;
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Fallback page transition wipe curtain for browsers without MPA View Transitions */
+.page-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: var(--bg-primary);
+    pointer-events: none;
+    transform: translateY(100%);
+    will-change: transform;
+}
+
+.page-wipe.is-entering {
+    animation: wipe-enter calc(0.42s * var(--cfg-motion-scale)) var(--cfg-ease-editorial) forwards;
+}
+
+@keyframes wipe-enter {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0%); }
+}
+
+/* --- Preloader & Curtain Reveal --- */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #060609;
+    color: #f5f2eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+    will-change: transform, clip-path;
+}
+
+.preloader.is-hidden {
+    display: none;
+}
+
+.preloader-wordmark {
+    display: flex;
+    gap: 0.14em;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 7vw, 5.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    overflow: hidden;
+}
+
+.preloader-char {
+    display: inline-block;
+    transform: translateY(115%);
+    opacity: 0;
+}
+
+.preloader-bar-wrap {
+    width: min(220px, 60vw);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.preloader-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cfg-accent), var(--cfg-accent-bright), var(--cfg-accent-secondary));
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+/* --- Custom Cursor & Trailing Follower (Fine Pointers Only) --- */
+.cursor-dot,
+.cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0);
+    will-change: transform, opacity;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: var(--cfg-accent-bright);
+    transition: opacity 0.25s var(--cfg-ease-editorial),
+                transform 0.2s var(--cfg-ease-editorial);
+}
+
+.cursor-follower {
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cfg-accent-bright);
+    background: rgba(157, 78, 221, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: width 0.35s var(--cfg-ease-editorial),
+                height 0.35s var(--cfg-ease-editorial),
+                margin 0.35s var(--cfg-ease-editorial),
+                background-color 0.35s var(--cfg-ease-editorial),
+                border-color 0.35s var(--cfg-ease-editorial),
+                opacity 0.25s var(--cfg-ease-editorial);
+}
+
+.cursor-follower.is-active {
+    opacity: 1;
+}
+
+.cursor-dot.is-active {
+    opacity: 1;
+}
+
+.cursor-follower.is-pointer {
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    background: rgba(157, 78, 221, 0.2);
+}
+
+.cursor-follower.is-view {
+    width: 78px;
+    height: 78px;
+    margin: -39px 0 0 -39px;
+    background: var(--cfg-accent);
+    border-color: var(--cfg-accent-bright);
+    box-shadow: 0 12px 32px rgba(157, 78, 221, 0.5);
+}
+
+.cursor-follower .cursor-label {
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.25s var(--cfg-ease-editorial),
+                transform 0.25s var(--cfg-ease-editorial);
+}
+
+.cursor-follower.is-view .cursor-label {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-dot,
+    .cursor-follower {
+        display: none !important;
+    }
+}
+
+/* --- Ambient Orbs Motion --- */
+.ambient-orb--one {
+    animation: orb-drift-1 18s var(--cfg-ease-editorial) infinite alternate;
+}
+
+.ambient-orb--two {
+    animation: orb-drift-2 22s var(--cfg-ease-editorial) infinite alternate;
+}
+
+@keyframes orb-drift-1 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-45px, 35px, 0) scale(1.08); }
+}
+
+@keyframes orb-drift-2 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(40px, -35px, 0) scale(1.06); }
+}
+
+/* --- Hero Animations --- */
+.hero-letter {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+.hero-ring--outer {
+    animation: spin-slow 24s linear infinite;
+}
+
+.hero-ring--mid {
+    animation: spin-reverse 18s linear infinite;
+}
+
+.hero-ring--inner {
+    animation: spin-slow 12s linear infinite;
+}
+
+@keyframes spin-slow {
+    from { transform: rotateZ(0deg) rotateX(62deg); }
+    to { transform: rotateZ(360deg) rotateX(62deg); }
+}
+
+@keyframes spin-reverse {
+    from { transform: rotateZ(360deg) rotateY(56deg); }
+    to { transform: rotateZ(0deg) rotateY(56deg); }
+}
+
+.scroll-indicator-line {
+    animation: scroll-pulse 2.1s var(--cfg-ease-editorial) infinite;
+    transform-origin: top center;
+}
+
+@keyframes scroll-pulse {
+    0% { transform: scaleY(0.25); opacity: 0.35; }
+    50% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(0.25); opacity: 0.35; }
+}
+
+.status-dot {
+    animation: pulse-ring 2.2s var(--cfg-ease-editorial) infinite;
+}
+
+@keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.65; }
+}
+
+/* --- Infinite Tech Marquee --- */
+.marquee-track {
+    animation: marquee-scroll var(--cfg-marquee-duration) linear infinite;
+}
+
+.marquee-section:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* --- Scroll Reveal (Fade + Translate + Blur-to-Sharp) --- */
+.reveal-blur {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(10px);
+    transition: opacity var(--cfg-duration-slow) var(--cfg-ease-editorial),
+                transform var(--cfg-duration-slow) var(--cfg-ease-editorial),
+                filter var(--cfg-duration-slow) var(--cfg-ease-editorial);
+    will-change: transform, opacity, filter;
+}
+
+.reveal-blur.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+}
+
+/* --- Word-by-Word Scroll Highlight --- */
+.word-span {
+    display: inline-block;
+    opacity: 0.24;
+    transition: opacity 0.35s var(--cfg-ease-editorial);
+}
+
+.word-span.is-lit {
+    opacity: 1;
+}
+
+/* --- Photo Reveal Mask --- */
+.reveal-mask {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--cfg-duration-slow) var(--cfg-ease-editorial);
+}
+
+.reveal-mask.is-visible {
+    clip-path: inset(0 0 0% 0);
+}
+
+/* --- Contact Form Checkmark Draw --- */
+.checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: stroke-draw 0.6s var(--cfg-ease-editorial) forwards;
+}
+
+.checkmark-check {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: stroke-draw 0.4s 0.35s var(--cfg-ease-editorial) forwards;
+}
+
+@keyframes stroke-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION ACCESSIBILITY OVERRIDE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal-blur {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .reveal-mask {
+        clip-path: none !important;
+    }
+
+    .word-span {
+        opacity: 1 !important;
+    }
+
+    .marquee-track {
+        animation: none !important;
+    }
+
+    .preloader {
+        display: none !important;
+    }
+}
